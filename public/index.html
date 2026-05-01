@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Shortest Path Network Simulator</title>
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- vis-network for graph visualization -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Top Header & Dropdown Config -->
+    <header class="app-header glass-panel">
+        <div class="header-titles">
+            <h1>KSP Simulator</h1>
+            <p>Link-Disjoint Routing</p>
+        </div>
+        
+        <div class="config-dropdown-wrapper">
+            <button id="btn-toggle-config" class="btn btn-secondary">⚙️ Configure Topology ▼</button>
+            
+            <div id="config-dropdown" class="config-dropdown glass-panel hidden">
+                <div class="panel-header">
+                    <h2>Network Configuration</h2>
+                    <button id="btn-load-nsfnet" class="btn btn-secondary">Load NSFNET</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="network-input">Topology Data (NODES & EDGES)</label>
+                    <textarea id="network-input" rows="12" placeholder="NODES 3\n0 NodeA\n..."></textarea>
+                </div>
+                
+                <button id="btn-update-graph" class="btn btn-primary btn-block">Render Graph</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Center Panel: Visualization -->
+        <main class="main-panel">
+            <div id="network-view" class="network-container glass-panel"></div>
+            
+            <div class="simulation-controls glass-panel">
+                <div class="control-group">
+                    <label>Source Node</label>
+                    <select id="sel-source"><option value="">-- Select --</option></select>
+                </div>
+                <div class="control-group">
+                    <label>Destination Node</label>
+                    <select id="sel-target"><option value="">-- Select --</option></select>
+                </div>
+                <div class="control-group">
+                    <label>K Paths</label>
+                    <input type="number" id="k-input" value="3" min="1" max="10">
+                </div>
+                <div class="control-group">
+                    <label>&nbsp;</label>
+                    <button id="btn-simulate" class="btn btn-accent">Run Simulation</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel: Results -->
+        <aside class="side-panel glass-panel right-panel">
+            <div class="panel-header">
+                <h2>Simulation Results</h2>
+            </div>
+            <div id="results-container" class="results-content">
+                <div class="empty-state">
+                    Configure the network, select nodes, and run the simulation to see paths here.
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Template for a result item -->
+    <template id="tpl-path">
+        <div class="path-item" data-path="">
+            <div class="path-header">
+                <span class="path-algo-badge"></span>
+                <span class="path-meta"></span>
+            </div>
+            <div class="path-nodes"></div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>

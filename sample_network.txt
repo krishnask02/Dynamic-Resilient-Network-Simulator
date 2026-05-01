@@ -1,0 +1,25 @@
+# Sample custom 8-node mesh network
+# Format: NODES <count>, then <id> <label>, then EDGES, then <u> <v> <weight>
+NODES 8
+0 NodeA
+1 NodeB
+2 NodeC
+3 NodeD
+4 NodeE
+5 NodeF
+6 NodeG
+7 NodeH
+EDGES
+0 1 4.0
+0 2 6.0
+1 2 2.0
+1 3 5.0
+2 4 3.0
+3 4 1.0
+3 5 7.0
+4 6 4.0
+5 6 2.0
+5 7 8.0
+6 7 3.0
+0 7 15.0
+2 5 9.0

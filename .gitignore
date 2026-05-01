@@ -1,0 +1,8 @@
+node_modules/
+.idea/
+out/
+*.iml
+.DS_Store
+temp_*.txt
+*.jar
+ksp_results.txt
